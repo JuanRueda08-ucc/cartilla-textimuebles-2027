@@ -28,7 +28,13 @@ en Vercel desde `public/`. No hay framework, dependencias npm ni paso de build.
 5. **Los datos van en `public/catalog.js`.** Rangos de líneas, total de
    páginas y zonas clicables se cambian ahí, no en `app.js`.
 6. Interfaz en **español**. Sin dependencias externas (ni CDN ni fuentes
-   remotas), salvo que el usuario lo pida.
+   remotas), salvo que el usuario lo pida. Las fuentes se autoalojan en
+   `public/fonts/` junto con su licencia.
+7. **Respeta la identidad de Textimuebles** (detalle en `CONTEXT.md`,
+   decisión 8): Montserrat, rojo `#df0a0e`, grises `#454545` / `#9d9d9d`,
+   títulos "LÍNEA X" en rojo y mayúsculas, botones redondos rojos. Usa las
+   variables de `:root` en `styles.css`, sin colores sueltos. El logo no se
+   deforma ni se recolorea.
 
 ## Comandos
 
@@ -57,7 +63,8 @@ Python: `pip install pymupdf pillow`. No ejecutes estos scripts con
 | `public/index.html`  | Marcado de inicio, visor y panel de páginas |
 | `public/styles.css`  | Estilos de la interfaz. La hoja usa `container-type: size` + `min(100cqw, 100cqh·ratio)` para encajar sin deformar |
 | `public/app.js`      | Rutas por hash (`#linea/n`), navegación, gestos, teclado, ampliar, zonas, editor `?editor=1` |
-| `public/catalog.js`  | Datos: `lines`, `totalPages`, `pageWidth/Height`, `hotspots` |
+| `public/catalog.js`  | Datos: `lines`, `edition`, `brand` (textos y redes), `totalPages`, `pageWidth/Height`, `hotspots` |
+| `public/brand/`, `public/fonts/` | Logo, isotipo y fuentes autoalojadas |
 | `tools/*.py`         | Extracción y verificación desde el PDF |
 | `vercel.json`        | `outputDirectory: public`, sin build, caché de imágenes 1 día + SWR 7 días |
 

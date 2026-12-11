@@ -60,8 +60,28 @@ La fuente de verdad de estos rangos es `public/catalog.js`.
 7. **El PDF no va al repo:** pesa 184 MB y GitHub no admite archivos de más de
    100 MB (`*.pdf` en `.gitignore`). Se guarda aparte; las imágenes de
    `public/` sí se versionan.
-8. **Interfaz:** fondo neutro oscuro (`#1f1f1f`) para que resalten las
-   páginas, y rojo de marca `#d60e22`, muestreado de la portada.
+8. **Identidad de marca** (pedido del cliente: "esencia Textimuebles"),
+   tomada del logo y de https://textimueblesdecolombia.com/:
+   - **Colores:** rojo del logo `#df0a0e`; gris carbón `#454545` (franjas y
+     barras); gris acero `#9d9d9d` (cabecera); texto `#33373d` y secundario
+     `#69727d`; fondo claro `#f5f5f5`.
+   - **Tipografía:** Montserrat, la misma de la web. "Catálogo" va en Kaushan
+     Script, un pincel parecido al "Catalogo" de las portadas del PDF. Ambas
+     son OFL, autoalojadas en `public/fonts/` (sacadas de Fontsource en
+     npm), sin CDN.
+   - **Elementos:** franja superior "Síguenos en" con redes, cabecera gris con
+     motivo de carretes (SVG propio inspirado en el espiral del isotipo, no
+     copiado de la web), logo en tarjeta blanca, líneas rojas de 4 px bajo
+     las barras, títulos "LÍNEA X" en rojo y mayúsculas, tarjetas blancas
+     redondeadas, botones redondos rojos (como el carrito de la web) y pie
+     gris carbón.
+   - **Logo:** `public/brand/logo.png` (200 × 200, entregado por el cliente) e
+     `isotipo.png` (el cuadro rojo "tm", recortado del logo, usado en la
+     barra del visor y como favicon). Si llega un logo en mejor resolución o
+     en SVG, reemplazarlos.
+   - **Redes y textos:** en `brand` de `public/catalog.js` (Facebook,
+     Instagram y la tienda MercadoShops de Colombia). **Pendiente:**
+     confirmar si Ecuador tiene redes o tienda propias.
 
 ## Estructura
 
@@ -70,9 +90,11 @@ public/               ← lo que publica Vercel (outputDirectory)
   index.html          inicio + visor + panel de páginas
   styles.css          estilos de la interfaz (nunca de la página)
   app.js              rutas, navegación, gestos, ampliar, zonas, editor
-  catalog.js          DATOS: líneas, tamaño de página, zonas clicables
+  catalog.js          DATOS: líneas, marca/redes, tamaño de página, zonas
   pages/pNN.webp      58 páginas, WebP sin pérdida (NO editar a mano)
   thumbs/pNN.webp     miniaturas
+  brand/              logo.png, isotipo.png (favicon y barra del visor)
+  fonts/              Montserrat y Kaushan Script (woff2 + licencias OFL)
 tools/
   extract_pages.py    PDF → public/pages + public/thumbs
   verify_pages.py     comprueba pixel perfect contra el PDF

@@ -7,6 +7,19 @@ window.CATALOG = {
   pageWidth: 1523,
   pageHeight: 1890,
   totalPages: 58,
+  edition: "Ecuador · Agosto 2026",
+
+  // Marca: textos y redes (tomados de textimueblesdecolombia.com).
+  brand: {
+    name: "Textimuebles de Colombia",
+    tagline: "Materias primas e insumos para la elaboración del mueble",
+    website: "https://textimueblesdecolombia.com/",
+    social: [
+      { id: "facebook", label: "Facebook", href: "https://www.facebook.com/textimueblesdecolombiaoficial" },
+      { id: "instagram", label: "Instagram", href: "https://www.instagram.com/textimueblesdecolombiaoficial/" },
+      { id: "tienda", label: "Tienda en línea", href: "https://textimueblesdecolombiasas.mercadoshops.com.co/" },
+    ],
+  },
 
   // Líneas de producto: rango de páginas (1-based, inclusive).
   // La primera página de cada rango es la portada de la línea.

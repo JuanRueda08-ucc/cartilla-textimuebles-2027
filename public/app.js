@@ -39,12 +39,31 @@
   };
 
   // ---------- Construcción de la interfaz ----------
+  const ICONS = {
+    facebook: '<path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.6h-2.4C11.9 2.6 11 4.3 11 6.5v2H8.6v3H11v9.9h3v-9.9h2.6l.4-3z" class="fill"/>',
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" class="fill"/>',
+    tienda: '<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
+  };
+  const socialHTML = () => C.brand.social.map((s) =>
+    `<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}" title="${s.label}">
+      <svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[s.id] || ""}</svg></a>`).join("");
+
   function buildHome() {
+    $("edition").textContent = C.edition;
+    $("tagline").textContent = C.brand.tagline;
+    $("socialTop").innerHTML = $("socialFoot").innerHTML = socialHTML();
+    $("footText").innerHTML = `© ${new Date().getFullYear()} <a href="${C.brand.website}" target="_blank" rel="noopener">${C.brand.name}</a> · ${C.brand.tagline}`;
+    $("logoLink").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+
     el.cards.innerHTML = C.lines.map((l) => {
       const n = l.end - l.start + 1;
       return `<button class="card" type="button" data-page="${l.start}" aria-label="Línea ${l.name}, ${n} páginas">
-        <img class="card-img" src="${thumbSrc(l.start)}" alt="" width="480" height="596">
-        <span class="card-meta"><span class="card-name">${l.name}</span><span class="card-count">${n} págs.</span></span>
+        <span class="card-cover"><img src="${thumbSrc(l.start)}" alt="" width="480" height="596"></span>
+        <span class="card-body">
+          <span class="card-kicker">Línea</span>
+          <span class="card-name">${l.name}</span>
+          <span class="card-foot"><span class="card-count">${n} páginas</span><span class="card-more">Ver catálogo ›</span></span>
+        </span>
       </button>`;
     }).join("");
     el.cards.addEventListener("click", (e) => {
@@ -71,7 +90,7 @@
         thumbs += `<button class="thumb" type="button" data-page="${p}" aria-label="${l.name}, página ${p - l.start + 1}">
           <img src="${thumbSrc(p)}" alt="" loading="lazy" width="480" height="596">${p - l.start + 1}</button>`;
       }
-      return `<section class="grid-section"><h3><span>●</span>${l.name}</h3><div class="thumbs">${thumbs}</div></section>`;
+      return `<section class="grid-section"><h3>Línea <strong>${l.name}</strong></h3><div class="thumbs">${thumbs}</div></section>`;
     }).join("");
     el.gridBody.addEventListener("click", (e) => {
       const b = e.target.closest(".thumb");
