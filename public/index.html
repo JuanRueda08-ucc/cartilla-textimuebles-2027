@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Catálogo Textimuebles · Ecuador</title>
+  <meta name="description" content="Catálogo de Textimuebles de Colombia para Ecuador: líneas Hogar, Colchones, Oficina e Insumos.">
+  <meta name="theme-color" content="#1f1f1f">
+  <meta property="og:title" content="Catálogo Textimuebles · Ecuador">
+  <meta property="og:description" content="Líneas Hogar, Colchones, Oficina e Insumos.">
+  <meta property="og:image" content="thumbs/p01.webp">
+  <link rel="preload" as="image" href="thumbs/p01.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- INICIO: selector de líneas (portadas reales de cada línea) -->
+  <section id="home" class="home" aria-labelledby="home-title">
+    <header class="home-head">
+      <p class="eyebrow">Textimuebles de Colombia · Ecuador</p>
+      <h1 id="home-title">Catálogo</h1>
+      <p class="lede">Elige una línea para empezar.</p>
+    </header>
+    <div id="lineCards" class="cards"></div>
+    <button id="btnAll" class="link-btn" type="button">Ver todas las páginas</button>
+  </section>
+
+  <!-- VISOR: una página a la vez -->
+  <section id="viewer" class="viewer" hidden aria-label="Visor del catálogo">
+    <header class="bar">
+      <button id="btnHome" class="icon-btn" type="button" aria-label="Volver al inicio" title="Inicio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5"/></svg>
+      </button>
+      <nav id="tabs" class="tabs" aria-label="Líneas"></nav>
+      <span id="counter" class="counter" aria-live="polite"></span>
+      <button id="btnZoom" class="icon-btn" type="button" aria-label="Ampliar página" aria-pressed="false" title="Ampliar (doble clic)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>
+      </button>
+      <button id="btnGrid" class="icon-btn" type="button" aria-label="Ver todas las páginas" title="Páginas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>
+      </button>
+    </header>
+
+    <main id="stage" class="stage">
+      <div id="sheet" class="sheet">
+        <img id="pageImg" alt="" decoding="async" draggable="false">
+        <div id="hotspots" class="hotspots"></div>
+      </div>
+      <button id="btnPrev" class="nav prev" type="button" aria-label="Página anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+      </button>
+      <button id="btnNext" class="nav next" type="button" aria-label="Página siguiente">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+      </button>
+    </main>
+  </section>
+
+  <!-- PANEL DE PÁGINAS: miniaturas agrupadas por línea -->
+  <div id="gridPanel" class="grid-panel" hidden role="dialog" aria-modal="true" aria-labelledby="grid-title">
+    <div class="grid-head">
+      <h2 id="grid-title">Páginas</h2>
+      <button id="btnGridClose" class="icon-btn" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="gridBody" class="grid-body"></div>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

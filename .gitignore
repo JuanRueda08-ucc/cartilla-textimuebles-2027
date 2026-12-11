@@ -1,0 +1,20 @@
+# PDF fuente: ~184 MB, supera el límite de 100 MB por archivo de GitHub.
+# Se guarda fuera del repo; las imágenes de public/ se generan a partir de él.
+*.pdf
+
+# Vercel
+.vercel
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json
