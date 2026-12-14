@@ -293,6 +293,29 @@ svg .fill { fill: currentColor; stroke: none; }
   position: relative;
   z-index: 1;
 }
+/* Botón claro de volver al inicio (primero en la barra). */
+.back-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px 0 10px;
+  margin-right: 4px;
+  border: 1.5px solid rgb(255 255 255 / .35);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.back-btn svg { width: 20px; height: 20px; stroke-width: 2.2; }
+.back-btn:hover { background: var(--red); border-color: var(--red); }
+
 .home-btn {
   flex: none;
   padding: 0;
@@ -459,6 +482,8 @@ svg .fill { fill: currentColor; stroke: none; }
     padding-top: calc(6px + env(safe-area-inset-top));
     padding-bottom: 8px;
   }
+  .back-btn { width: 40px; height: 40px; padding: 0; justify-content: center; margin-right: 6px; }
+  .back-btn span { display: none; }
   .home-btn { margin-right: auto; }
   .home-btn img { width: 36px; height: 36px; }
   .counter { order: 1; margin-right: auto; }

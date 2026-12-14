@@ -120,7 +120,7 @@
   // ---------- Navegación ----------
   function open(p) {
     // Desde el inicio: nueva entrada de historial, así "Atrás" vuelve al inicio.
-    history.pushState(null, "", toHash(p));
+    history.pushState({ fromHome: true }, "", toHash(p));
     render();
   }
 
@@ -128,11 +128,16 @@
     p = Math.min(Math.max(p, 1), C.totalPages);
     if (p === current) return;
     // Pasar páginas no llena el historial.
-    history.replaceState(null, "", toHash(p));
+    // Conserva el estado (fromHome) de la entrada actual.
+    history.replaceState(history.state, "", toHash(p));
     render();
   }
 
   function goHome() {
+    // Si se entró desde el inicio, volver en el historial: así el botón y el
+    // "Atrás" del navegador hacen lo mismo y no se acumulan entradas.
+    if (history.state && history.state.fromHome) { history.back(); return; }
+    // Enlace directo a una página (#hogar/5): se crea la entrada del inicio.
     history.pushState(null, "", location.pathname + location.search);
     render();
   }
@@ -380,6 +385,7 @@
   el.prev.addEventListener("click", () => go(current - 1));
   el.next.addEventListener("click", () => go(current + 1));
   el.btnHome.addEventListener("click", goHome);
+  $("btnBack").addEventListener("click", goHome);
   el.btnGrid.addEventListener("click", openGrid);
   el.gridClose.addEventListener("click", closeGrid);
   el.btnZoom.addEventListener("click", () => setZoom(!zoomed()));

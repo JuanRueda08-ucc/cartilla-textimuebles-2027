@@ -53,6 +53,13 @@ La fuente de verdad de estos rangos es `public/catalog.js`.
    línea lleva a la portada de la siguiente.
 4. **URLs compartibles:** `#hogar/5` = página 5 de Hogar. Pasar páginas no
    llena el historial; "Atrás" vuelve al inicio.
+4b. **Botón "← Inicio"** (pedido del cliente): es lo primero de la barra del
+   visor. En escritorio lleva texto; en móvil es solo la flecha. El isotipo
+   "tm" y Esc hacen lo mismo. Si se entró desde el inicio (la entrada de
+   historial lleva `{ fromHome: true }`), vuelve con `history.back()`, así
+   que el botón y el "Atrás" del navegador se comportan igual y no se
+   acumulan entradas. Si se llegó por un enlace directo, crea la entrada del
+   inicio.
 5. **Ampliar:** doble clic o botón de lupa (≥2,2× o tamaño real). En móvil
    también funciona el pellizco nativo.
 5b. **Animación al pasar página: doblez desde la esquina** (`turnLeaf` en
