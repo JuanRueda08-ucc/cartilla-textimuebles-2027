@@ -134,8 +134,10 @@
   }
 
   function showPage(p) {
+    const prev = current;
     current = p;
     setZoom(false);
+    if (prev != null && prev !== p) turnLeaf(prev, p);
     const l = lineOf(p);
     const n = p - l.start + 1;
     const total = l.end - l.start + 1;
@@ -162,6 +164,125 @@
     [p + 1, p - 1, p + 2].forEach((q) => {
       if (q >= 1 && q <= C.totalPages) new Image().src = fullSrc(q);
     });
+  }
+
+  // ---------- Animación: doblez de hoja desde la esquina ----------
+  // Solo decora la transición: capas temporales sobre la hoja que se borran
+  // al terminar. En reposo siempre queda la imagen original (pixel perfect).
+  //
+  // Geometría: la esquina inferior derecha C se lleva hasta un punto P que
+  // recorre la página hacia la izquierda. La línea de doblez es la mediatriz
+  // de C–P. Lo que queda del lado de C se levanta: debajo asoma la página
+  // siguiente y encima se ve el reverso de la hoja (la "solapa"), que es el
+  // reflejo de esa zona sobre la línea de doblez.
+  //  - Adelante: la página actual se dobla y descubre la nueva.
+  //  - Atrás: la misma animación al revés, con la página de destino.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const TURN_MS = 650;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let turning = null;
+
+  // Recorta un polígono con el semiplano f(X) >= 0 (Sutherland–Hodgman).
+  function clipHalf(poly, f) {
+    const out = [];
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      const fa = f(a), fb = f(b);
+      if (fa >= 0) out.push(a);
+      if ((fa >= 0) !== (fb >= 0)) {
+        const t = fa / (fa - fb);
+        out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      }
+    }
+    return out;
+  }
+  const toClip = (poly) => poly.length < 3 ? "polygon(0 0, 0 0, 0 0)"
+    : `polygon(${poly.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",")})`;
+
+  function turnLeaf(from, to) {
+    if (turning) turning.end();
+    if (reduceMotion.matches) return;
+    const fwd = to > from;
+    const W = el.sheet.clientWidth, H = el.sheet.clientHeight;
+    if (!W || !H) return;
+    const face = (p) => `url("${fullSrc(p)}"), url("${thumbSrc(p)}")`;
+    const layer = (cls, bg) => {
+      const d = document.createElement("div");
+      d.className = cls;
+      if (bg) d.style.backgroundImage = bg;
+      return d;
+    };
+
+    // Capas: [debajo] · sombra en la página de abajo · hoja que se dobla · solapa.
+    const under = fwd ? null : layer("turn-under", face(from));
+    const shade = layer("turn-shade");
+    const top = layer("turn-top", face(fwd ? from : to));
+    const flapWrap = layer("turn-flap-wrap");
+    const flap = layer("turn-flap");
+    flapWrap.appendChild(flap);
+    el.sheet.append(...[under, shade, top, flapWrap].filter(Boolean));
+
+    const page = [[0, 0], [W, 0], [W, H], [0, H]];
+    const C = [W, H];
+    const center = [W / 2, H / 2];
+
+    function frame(t) {
+      if (t <= 0.001) {           // hoja plana: nada doblado
+        top.style.clipPath = "none";
+        flap.style.clipPath = shade.style.clipPath = toClip([]);
+        return;
+      }
+      // Trayectoria de la esquina: hacia la izquierda, subiendo un poco a mitad.
+      const P = [W - t * 2.05 * W, H - 0.3 * H * Math.sin(Math.PI * t)];
+      const d = [C[0] - P[0], C[1] - P[1]];
+      const d2 = d[0] * d[0] + d[1] * d[1];
+      const k = P[0] * P[0] + P[1] * P[1] - C[0] * C[0] - C[1] * C[1];
+      // f > 0: lado de C (se levanta) · f < 0: lado de P (queda plano).
+      const f = (X) => 2 * (X[0] * d[0] + X[1] * d[1]) + k;
+      const keep = clipHalf(page, (X) => -f(X));
+      const lifted = clipHalf(page, f);
+      const reflect = (X) => { const s = f(X) / d2; return [X[0] - s * d[0], X[1] - s * d[1]]; };
+
+      top.style.clipPath = toClip(keep);
+      flap.style.clipPath = toClip(lifted.map(reflect));
+      shade.style.clipPath = toClip(lifted);
+
+      // Degradados alineados con la línea de doblez (u apunta hacia la solapa).
+      const len = Math.sqrt(d2);
+      const u = [-d[0] / len, -d[1] / len];
+      const ang = Math.atan2(u[0], -u[1]);
+      const L = Math.abs(W * Math.sin(ang)) + Math.abs(H * Math.cos(ang));
+      const M = [(C[0] + P[0]) / 2, (C[1] + P[1]) / 2];
+      const sFold = (M[0] - center[0]) * u[0] + (M[1] - center[1]) * u[1] + L / 2;
+      const deg = (ang * 180 / Math.PI).toFixed(2);
+      const at = (s) => `${s.toFixed(1)}px`;
+      // Reverso del papel: leve sombra en el pliegue, blanco y un gris suave al borde.
+      flap.style.background = `linear-gradient(${deg}deg, #dedede ${at(sFold)}, #fbfbfb ${at(sFold + len * 0.12)}, #ffffff ${at(sFold + len * 0.3)}, #efefef ${at(sFold + len / 2)})`;
+      // Sombra corta sobre la página de abajo, junto al pliegue.
+      const a = (0.16 * Math.sin(Math.PI * Math.min(t, 1))).toFixed(3);
+      shade.style.background = `linear-gradient(${deg}deg, rgb(0 0 0 / 0) ${at(sFold - 46)}, rgb(0 0 0 / ${a}) ${at(sFold)})`;
+      // Al final, la hoja doblada se desvanece fuera de la página.
+      flapWrap.style.opacity = t > 0.8 ? ((1 - t) / 0.2).toFixed(3) : "1";
+    }
+
+    const t0 = performance.now();
+    let raf = 0;
+    const tick = (now) => {
+      const k = Math.min((now - t0) / TURN_MS, 1);
+      const e = easeInOut(k);
+      frame(fwd ? e : 1 - e);
+      if (k < 1) raf = requestAnimationFrame(tick); else t.end();
+    };
+    const t = {
+      end() {
+        cancelAnimationFrame(raf);
+        [under, shade, top, flapWrap].forEach((n) => n && n.remove());
+        if (turning === t) turning = null;
+      },
+    };
+    turning = t;
+    frame(fwd ? 0 : 1);
+    raf = requestAnimationFrame(tick);
   }
 
   function renderHotspots(p) {

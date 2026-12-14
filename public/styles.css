@@ -372,6 +372,17 @@ svg .fill { fill: currentColor; stroke: none; }
 }
 .sheet img.loaded { opacity: 1; }
 
+/* Animación de doblez (capas temporales; app.js las crea, recorta con
+   clip-path en cada fotograma y las borra al terminar). */
+.turn-under, .turn-shade, .turn-top, .turn-flap-wrap, .turn-flap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.turn-under, .turn-top { background-size: 100% 100%; }
+/* La sombra de la solapa sigue su forma recortada (filtro sobre el padre). */
+.turn-flap-wrap { filter: drop-shadow(-2px 3px 5px rgb(0 0 0 / .16)); }
+
 /* Ampliado: la hoja crece y el escenario se desplaza. */
 .stage.zoomed {
   display: block;

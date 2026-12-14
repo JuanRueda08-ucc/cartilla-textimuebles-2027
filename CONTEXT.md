@@ -55,6 +55,25 @@ La fuente de verdad de estos rangos es `public/catalog.js`.
    llena el historial; "Atrás" vuelve al inicio.
 5. **Ampliar:** doble clic o botón de lupa (≥2,2× o tamaño real). En móvil
    también funciona el pellizco nativo.
+5b. **Animación al pasar página: doblez desde la esquina** (`turnLeaf` en
+   `app.js`). El cliente pidió un doblez desde la esquina y que fuera sutil,
+   en lugar del giro 3D de la primera versión. Cómo funciona:
+   - La esquina inferior derecha se lleva hacia la izquierda. La línea de
+     doblez es la mediatriz entre la esquina y su posición.
+   - La zona levantada deja ver la página siguiente debajo, y encima aparece
+     el reverso del papel (la "solapa"), que es el reflejo de esa zona.
+   - Cada fotograma se dibuja con `clip-path` + `requestAnimationFrame` (650
+     ms, ease-in-out), sin librerías.
+   - Es sutil a propósito: reverso blanco con degradado suave, sombra corta
+     en el pliegue y drop-shadow ligero en la solapa.
+   - Hacia atrás es la misma animación invertida, con la página de destino.
+   - Usa capas temporales (`.turn-top`, `.turn-flap`, `.turn-shade`,
+     `.turn-under`) que se borran al terminar, así que en reposo siempre
+     queda la imagen original y el pixel perfect no se ve afectado.
+   - Si se pulsa rápido, la animación en curso se corta y empieza la
+     siguiente. Se desactiva con `prefers-reduced-motion`.
+   - Para probarla: con el panel del navegador oculto, `requestAnimationFrame`
+     se ralentiza a ~1 fps; hay que mostrarlo para ver la velocidad real.
 6. **Stack:** HTML + CSS + JS sin frameworks ni build. Sitio estático en
    `public/`.
 7. **El PDF no va al repo:** pesa 184 MB y GitHub no admite archivos de más de

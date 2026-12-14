@@ -62,7 +62,7 @@ Python: `pip install pymupdf pillow`. No ejecutes estos scripts con
 |----------------------|-----------------|
 | `public/index.html`  | Marcado de inicio, visor y panel de páginas |
 | `public/styles.css`  | Estilos de la interfaz. La hoja usa `container-type: size` + `min(100cqw, 100cqh·ratio)` para encajar sin deformar |
-| `public/app.js`      | Rutas por hash (`#linea/n`), navegación, gestos, teclado, ampliar, zonas, editor `?editor=1` |
+| `public/app.js`      | Rutas por hash (`#linea/n`), navegación, animación de hoja (`turnLeaf`), gestos, teclado, ampliar, zonas, editor `?editor=1` |
 | `public/catalog.js`  | Datos: `lines`, `edition`, `brand` (textos y redes), `totalPages`, `pageWidth/Height`, `hotspots` |
 | `public/brand/`, `public/fonts/` | Logo, isotipo y fuentes autoalojadas |
 | `tools/*.py`         | Extracción y verificación desde el PDF |
