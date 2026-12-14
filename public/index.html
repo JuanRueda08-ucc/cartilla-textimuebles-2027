@@ -39,7 +39,13 @@
       <section class="lines" aria-label="Líneas de producto">
         <h2 class="section-title">Elige una <strong>línea</strong></h2>
         <div id="lineCards" class="cards"></div>
-        <button id="btnAll" class="pill-btn" type="button">Ver todas las páginas</button>
+        <div class="home-actions">
+          <a id="btnDownload" class="pill-btn pill-solid" href="#" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+            <span>Descargar PDF</span><small id="downloadSize"></small>
+          </a>
+          <button id="btnAll" class="pill-btn" type="button">Ver todas las páginas</button>
+        </div>
       </section>
     </main>
 
@@ -60,6 +66,9 @@
       <button id="btnZoom" class="icon-btn" type="button" aria-label="Ampliar página" aria-pressed="false" title="Ampliar (doble clic)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6"/></svg>
       </button>
+      <a id="btnDownloadBar" class="icon-btn" href="#" download aria-label="Descargar PDF" title="Descargar PDF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+      </a>
       <button id="btnGrid" class="icon-btn" type="button" aria-label="Ver todas las páginas" title="Páginas">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg>
       </button>

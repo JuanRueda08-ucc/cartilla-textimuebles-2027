@@ -205,8 +205,17 @@ svg .fill { fill: currentColor; stroke: none; }
 .card-more { font-weight: 700; color: var(--ink); white-space: nowrap; }
 .card:hover .card-more { color: var(--red); }
 
-.pill-btn {
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 36px;
+}
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 12px 26px;
   border: 2px solid var(--red);
   border-radius: 999px;
@@ -216,10 +225,15 @@ svg .fill { fill: currentColor; stroke: none; }
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
-  transition: background .15s, color .15s;
+  transition: background .15s, color .15s, border-color .15s;
 }
 .pill-btn:hover { background: var(--red); color: #fff; }
+.pill-btn svg { width: 19px; height: 19px; stroke-width: 2.2; }
+.pill-btn small { font-size: 12px; font-weight: 600; letter-spacing: 0; opacity: .8; }
+.pill-solid { background: var(--red); color: #fff; }
+.pill-solid:hover { background: var(--red-dark); border-color: var(--red-dark); }
 
 .footer {
   display: flex;
@@ -448,7 +462,7 @@ svg .fill { fill: currentColor; stroke: none; }
   .home-btn { margin-right: auto; }
   .home-btn img { width: 36px; height: 36px; }
   .counter { order: 1; margin-right: auto; }
-  #btnZoom { order: 2; }
+  #btnZoom, #btnDownloadBar { order: 2; }
   #btnGrid { order: 3; }
   .tabs { order: 4; flex: 1 0 100%; }
   .tab { flex: 1; padding: 8px 4px; font-size: 12px; letter-spacing: .03em; }

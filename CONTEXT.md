@@ -76,9 +76,23 @@ La fuente de verdad de estos rangos es `public/catalog.js`.
      se ralentiza a ~1 fps; hay que mostrarlo para ver la velocidad real.
 6. **Stack:** HTML + CSS + JS sin frameworks ni build. Sitio estático en
    `public/`.
-7. **El PDF no va al repo:** pesa 184 MB y GitHub no admite archivos de más de
-   100 MB (`*.pdf` en `.gitignore`). Se guarda aparte; las imágenes de
-   `public/` sí se versionan.
+7. **El PDF original no va al repo:** pesa 184 MB y GitHub no admite
+   archivos de más de 100 MB (`*.pdf` en `.gitignore`). Se guarda aparte;
+   las imágenes de `public/` sí se versionan.
+7b. **Descarga del PDF** (pedido del cliente): botón rojo "Descargar PDF"
+   en el inicio e ícono de descarga en la barra del visor.
+   - Se sirve una **versión ligera**, `public/descargas/catalogo-textimuebles-ecuador.pdf`
+     (**22 MB**), generada con `tools/build_pdf.py`. Tiene las mismas 58
+     páginas, el mismo tamaño de página y la misma resolución (1535 × 1890 px),
+     con las imágenes en JPEG de calidad 85.
+   - Fidelidad medida contra el original: PSNR de 36–40 dB; el texto pequeño
+     se ve igual a 100 %. Es 8 veces más liviana y se puede bajar en celular.
+   - Se baja con el nombre "Catalogo Textimuebles Ecuador.pdf". Ruta, nombre y
+     peso se configuran en `download` de `public/catalog.js`. Si el cliente
+     quiere ofrecer el original exacto, hay que alojarlo fuera (Drive,
+     Vercel Blob…) y cambiar el `href`.
+   - La descarga es la única excepción a la regla pixel perfect: el visor
+     sigue usando las imágenes sin pérdida.
 8. **Identidad de marca** (pedido del cliente: "esencia Textimuebles"),
    tomada del logo y de https://textimueblesdecolombia.com/:
    - **Colores:** rojo del logo `#df0a0e`; gris carbón `#454545` (franjas y
@@ -114,9 +128,11 @@ public/               ← lo que publica Vercel (outputDirectory)
   thumbs/pNN.webp     miniaturas
   brand/              logo.png, isotipo.png (favicon y barra del visor)
   fonts/              Montserrat y Kaushan Script (woff2 + licencias OFL)
+  descargas/          PDF ligero descargable (~22 MB, generado)
 tools/
   extract_pages.py    PDF → public/pages + public/thumbs
   verify_pages.py     comprueba pixel perfect contra el PDF
+  build_pdf.py        PDF original → public/descargas (versión ligera)
 vercel.json           salida en public/, sin build, cabeceras de caché
 .claude/launch.json   servidor local (python http.server :8080)
 ```
@@ -141,8 +157,8 @@ El cliente quiere estas opciones. Están por orden de prioridad:
    más (un script en `index.html` y activarlo en el panel de Vercel).
 4. **PWA / sin conexión:** manifest + service worker, para instalarla en el
    celular y verla sin internet (ojo: ~70 MB en caché).
-5. **Descarga del PDF:** solo con una versión comprimida y alojada fuera del
-   repo, porque el original pesa 184 MB.
+5. ~~Descarga del PDF~~ → **hecho** (decisión 7b), con la versión ligera
+   de 22 MB.
 
 ## Cómo actualizar la cartilla cuando llegue un PDF nuevo
 
@@ -155,4 +171,6 @@ El cliente quiere estas opciones. Están por orden de prioridad:
 5. Revisar las zonas clicables: sus coordenadas dependen del diseño de cada
    página.
 6. `python tools/verify_pages.py "<archivo>.pdf"` → debe dar N/N idénticas.
+6b. `python tools/build_pdf.py "<archivo>.pdf"` para regenerar el PDF
+   descargable, y actualizar `size` en `download` de `public/catalog.js`.
 7. Probar en local, hacer commit y push (Vercel despliega solo).

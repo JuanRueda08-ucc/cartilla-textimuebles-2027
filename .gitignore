@@ -1,6 +1,8 @@
 # PDF fuente: ~184 MB, supera el límite de 100 MB por archivo de GitHub.
 # Se guarda fuera del repo; las imágenes de public/ se generan a partir de él.
 *.pdf
+# Excepción: la versión ligera descargable (~22 MB, tools/build_pdf.py).
+!public/descargas/*.pdf
 
 # Vercel
 .vercel

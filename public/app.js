@@ -53,6 +53,18 @@
     $("tagline").textContent = C.brand.tagline;
     $("socialTop").innerHTML = $("socialFoot").innerHTML = socialHTML();
     $("footText").innerHTML = `© ${new Date().getFullYear()} <a href="${C.brand.website}" target="_blank" rel="noopener">${C.brand.name}</a> · ${C.brand.tagline}`;
+    // Descarga del PDF (inicio y barra del visor).
+    const dl = C.download;
+    ["btnDownload", "btnDownloadBar"].forEach((id) => {
+      const a = $(id);
+      if (!dl) { a.hidden = true; return; }
+      a.href = dl.href;
+      a.setAttribute("download", dl.filename);
+      a.title = `Descargar PDF (${dl.size})`;
+      a.setAttribute("aria-label", `Descargar catálogo en PDF, ${dl.size}`);
+    });
+    if (dl) $("downloadSize").textContent = dl.size;
+
     $("logoLink").addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
     el.cards.innerHTML = C.lines.map((l) => {
@@ -70,7 +82,9 @@
       const b = e.target.closest(".card");
       if (b) open(+b.dataset.page);
     });
-    el.btnAll.addEventListener("click", () => { open(1); openGrid(); });
+    // Abre el panel sobre el inicio, sin entrar al visor: al cerrarlo se
+    // sigue en el inicio y al elegir una página se abre el visor en ella.
+    el.btnAll.addEventListener("click", openGrid);
   }
 
   function buildTabs() {
@@ -94,7 +108,12 @@
     }).join("");
     el.gridBody.addEventListener("click", (e) => {
       const b = e.target.closest(".thumb");
-      if (b) { go(+b.dataset.page); closeGrid(); }
+      if (!b) return;
+      const p = +b.dataset.page;
+      closeGrid();
+      // Desde el inicio se abre el visor (Atrás vuelve al inicio); dentro del
+      // visor solo se cambia de página.
+      if (current == null) open(p); else go(p);
     });
   }
 
@@ -303,7 +322,7 @@
     el.gridBody.querySelectorAll(".thumb").forEach((t) =>
       t.setAttribute("aria-current", +t.dataset.page === current ? "true" : "false"));
     const cur = el.gridBody.querySelector('.thumb[aria-current="true"]');
-    if (cur) cur.scrollIntoView({ block: "center" });
+    if (cur) cur.scrollIntoView({ block: "center" }); else el.gridBody.scrollTop = 0;
     el.gridClose.focus();
   }
   function closeGrid() {
@@ -366,8 +385,9 @@
   el.btnZoom.addEventListener("click", () => setZoom(!zoomed()));
 
   document.addEventListener("keydown", (e) => {
-    if (current == null || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!el.grid.hidden) { if (e.key === "Escape") closeGrid(); return; }
+    if (current == null) return;
     const k = e.key;
     if (k === "ArrowRight" || k === "PageDown" || (k === " " && !zoomed())) go(current + 1);
     else if (k === "ArrowLeft" || k === "PageUp") go(current - 1);

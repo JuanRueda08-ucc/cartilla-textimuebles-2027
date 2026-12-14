@@ -23,8 +23,10 @@ en Vercel desde `public/`. No hay framework, dependencias npm ni paso de build.
 3. **Las zonas clicables son invisibles.** Cualquier interacción sobre una
    página (WhatsApp, enlaces) se hace con `hotspots` en `public/catalog.js`,
    como `<a>` transparentes, sin dibujar nada encima.
-4. **Nunca subas el PDF** (184 MB, supera el límite de GitHub). `*.pdf` está
-   en `.gitignore`.
+4. **Nunca subas el PDF original** (184 MB, supera el límite de GitHub).
+   `*.pdf` está en `.gitignore`. La única excepción es la versión ligera
+   descargable, `public/descargas/*.pdf` (~22 MB), que se genera con
+   `tools/build_pdf.py` y nunca se edita a mano.
 5. **Los datos van en `public/catalog.js`.** Rangos de líneas, total de
    páginas y zonas clicables se cambian ahí, no en `app.js`.
 6. Interfaz en **español**. Sin dependencias externas (ni CDN ni fuentes
@@ -45,6 +47,9 @@ python -m http.server 8080 --directory public
 # Regenerar páginas y miniaturas desde el PDF (requiere pymupdf y Pillow)
 python tools/extract_pages.py "cartilla ecuador 31 de agosto.pdf"
 
+# Regenerar el PDF descargable ligero (JPEG calidad 85, ~22 MB)
+python tools/build_pdf.py "cartilla ecuador 31 de agosto.pdf"
+
 # Verificar pixel perfect (debe decir 58/58)
 python tools/verify_pages.py "cartilla ecuador 31 de agosto.pdf"
 
@@ -63,9 +68,10 @@ Python: `pip install pymupdf pillow`. No ejecutes estos scripts con
 | `public/index.html`  | Marcado de inicio, visor y panel de páginas |
 | `public/styles.css`  | Estilos de la interfaz. La hoja usa `container-type: size` + `min(100cqw, 100cqh·ratio)` para encajar sin deformar |
 | `public/app.js`      | Rutas por hash (`#linea/n`), navegación, animación de hoja (`turnLeaf`), gestos, teclado, ampliar, zonas, editor `?editor=1` |
-| `public/catalog.js`  | Datos: `lines`, `edition`, `brand` (textos y redes), `totalPages`, `pageWidth/Height`, `hotspots` |
+| `public/catalog.js`  | Datos: `lines`, `edition`, `download` (PDF), `brand` (textos y redes), `totalPages`, `pageWidth/Height`, `hotspots` |
+| `public/descargas/`  | PDF ligero descargable (generado, no editar) |
 | `public/brand/`, `public/fonts/` | Logo, isotipo y fuentes autoalojadas |
-| `tools/*.py`         | Extracción y verificación desde el PDF |
+| `tools/*.py`         | Extracción, verificación y PDF ligero desde el PDF original |
 | `vercel.json`        | `outputDirectory: public`, sin build, caché de imágenes 1 día + SWR 7 días |
 
 ## Tareas frecuentes

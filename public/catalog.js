@@ -9,6 +9,15 @@ window.CATALOG = {
   totalPages: 58,
   edition: "Ecuador · Agosto 2026",
 
+  // PDF descargable: versión ligera generada con tools/build_pdf.py (el
+  // original de 184 MB no cabe en GitHub). Si se aloja fuera (p. ej. el
+  // original en Drive), basta con cambiar href, size y filename.
+  download: {
+    href: "descargas/catalogo-textimuebles-ecuador.pdf",
+    filename: "Catalogo Textimuebles Ecuador.pdf",
+    size: "22 MB",
+  },
+
   // Marca: textos y redes (tomados de textimueblesdecolombia.com).
   brand: {
     name: "Textimuebles de Colombia",
